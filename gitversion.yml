@@ -1,13 +1,15 @@
-mode: ContinuousDeployment
+workflow: GitFlow/v1
+mode: ContinuousDelivery
 branches:
   ThreeShape.Obfuscar:
     regex: ^ThreeShape\.Obfuscar
-    source-branches: ['master']
+    source-branches: ['main']
     is-source-branch-for: ['feature', 'hotfix', 'support']
-    tag: beta
-    mode: ContinuousDeployment
+    label: beta
+    mode: ContinuousDelivery
     increment: Minor
-    prevent-increment-of-merged-branch-version: false
+    prevent-increment:
+      of-merged-branch: false
     track-merge-target: true
     tracks-release-branches: true
 ignore:
